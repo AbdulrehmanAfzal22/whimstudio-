@@ -1,8 +1,5 @@
 const themeToggle = document.querySelector('.theme-toggle');
 const themeColor = document.querySelector('meta[name="theme-color"]');
-const themePreference = window.matchMedia('(prefers-color-scheme: dark)');
-let manuallySelected = false;
-try { manuallySelected = ['dark', 'light'].includes(localStorage.getItem('hmna-theme')); } catch {}
 
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
@@ -13,14 +10,9 @@ function applyTheme(theme) {
 applyTheme(document.documentElement.dataset.theme);
 themeToggle.addEventListener('click', () => {
   const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  manuallySelected = true;
   try { localStorage.setItem('hmna-theme', theme); } catch {}
   applyTheme(theme);
 });
-themePreference.addEventListener('change', event => {
-  if (!manuallySelected) applyTheme(event.matches ? 'dark' : 'light');
-});
-
 const menuToggle = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.nav');
 const desktop = window.matchMedia('(min-width: 761px)');
